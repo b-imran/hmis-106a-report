@@ -76,7 +76,7 @@ main{padding-block:14px 40px;display:flex;flex-direction:column;gap:12px}
 .fyrow label{color:var(--muted);font-size:14px}
 
 /* ruler */
-.ruler{position:relative;height:134px;margin:14px 8px 0}
+.ruler{position:relative;height:146px;margin:8px 8px 0}
 .ruler .track{position:absolute;left:0;right:0;top:66px;height:14px;border-radius:7px;background:var(--line)}
 .ruler .qseg{position:absolute;top:66px;height:14px;background:var(--brand);border-radius:0 7px 7px 0}
 .ruler .active{position:absolute;top:58px;height:30px;border:2px solid var(--brand);border-radius:6px}
@@ -653,7 +653,7 @@ function renderPeriod(){
   const span = P.QE - P.VLS, x = (d) => (100 * (d - P.VLS) / span);
   const vs = E.fromSerial(P.VLS); let ticks = '';
   for (let i = 0; i < 12; i++) { const d = E.serial(vs.getUTCFullYear(), vs.getUTCMonth() + 1 + i, 1); if (i > 0 && d > P.VLS) ticks += `<i class="tick" style="left:${x(d)}%"></i>`; const mid = d + 14; if (mid < P.QE) ticks += `<span class="mo" style="left:${x(mid)}%">${MONTHS[E.fromSerial(d).getUTCMonth()]}</span>`; }
-  $('#ruler').innerHTML = ''; if (0) $('#ruler').innerHTML = `<div class="ruler" aria-hidden="true">
+  $('#ruler').innerHTML = `<div class="ruler" aria-hidden="true">
     <div class="track"></div><div class="qseg" style="left:${x(P.QS)}%;right:0"></div>
     <div class="active" style="left:${x(P.QE27)}%;right:-2px"></div>${ticks}
     <div class="mk up l" style="left:0"><i></i><div class="lb"><b>${dstr(P.VLS)}</b><span>viral load from</span></div></div>
