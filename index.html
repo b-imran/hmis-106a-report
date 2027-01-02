@@ -3,35 +3,35 @@
 <meta name="claude:search" content="A free report tool for HIV clinic data clerks. Drop in the Excel export from UgandaEMR, pick a financial year and quarter, and it works out the HMIS 106a treatment numbers in the browser: active on ART, new, returned, lost, multi-month refills and viral load suppression. It lists the clients behind each number and downloads a filled 106a workbook. Also called TX_CURR report, quarterly ART report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan. Register-book ledger: cool paper, ink navy text, one clinic green.
    Layout: workbench (file + period with a date ruler) on top, then results as a ledger.
    The ruler is the memorable part: it shows exactly which dates the rules use. */
 :root{
-  --bg:#EEF1EF; --surface:#FFFFFF; --ink:#14222A; --muted:#51636A; --line:#D3DBD8; --line-strong:#AEBAB6;
-  --brand:#0A5B4B; --brand-2:#0E7A64; --on-brand:#FFFFFF; --tint:#E1EEE9; --hero:#0B3F36; --hero-ink:#EAF5F1; --hero-muted:#A9CBC2;
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#0F1E2E; --muted:#56687B; --line:#D6DFEA; --line-strong:#AFBDCC;
+  --brand:#1B5FAA; --brand-2:#2F80D6; --on-brand:#FFFFFF; --tint:#E4EEF9; --hero:#123B6B; --hero-ink:#EAF2FB; --hero-muted:#A9C4E4;
   --warn:#8A4B00; --warn-bg:#FBEFD5; --bad:#A3271B; --bad-bg:#FBE4E0; --good:#0B6B3F; --good-bg:#DDF1E6;
   --c1:#B5541A; --c2:#2F6F8F; --c3:#33333D; --c4:#A58BC2;
-  --focus:#1452CC; --shadow:0 1px 0 rgba(20,34,42,.05);
-  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+  --focus:#E07A00; --shadow:0 1px 0 rgba(15,30,46,.05);
+  --display:'IBM Plex Sans','Segoe UI',system-ui,sans-serif; --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E181B; --surface:#152227; --ink:#E4EDEA; --muted:#97AAA8; --line:#274047; --line-strong:#3A5860;
-  --brand:#4CC6A6; --brand-2:#6FD8BC; --on-brand:#06261F; --tint:#1B3A34; --hero:#0A2E29; --hero-ink:#E4F3EE; --hero-muted:#8FB8AE;
+  --bg:#0C1622; --surface:#142231; --ink:#E6EEF7; --muted:#95A9BD; --line:#26394D; --line-strong:#3B5570;
+  --brand:#6AAEF0; --brand-2:#8DC2F7; --on-brand:#08203A; --tint:#1A3350; --hero:#0E2A49; --hero-ink:#E6EEF7; --hero-muted:#8FB0D4;
   --warn:#F0B35A; --warn-bg:#3A2B10; --bad:#FF8F82; --bad-bg:#40201C; --good:#6FD9A0; --good-bg:#153A2A;
-  --c1:#E58A4E; --c2:#6AAED0; --c3:#B8BCC8; --c4:#B9A2D6; --focus:#7DA7FF; --shadow:none; color-scheme:dark}}
+  --c1:#E58A4E; --c2:#6AAED0; --c3:#B8BCC8; --c4:#B9A2D6; --focus:#FFB15C; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E181B; --surface:#152227; --ink:#E4EDEA; --muted:#97AAA8; --line:#274047; --line-strong:#3A5860;
-  --brand:#4CC6A6; --brand-2:#6FD8BC; --on-brand:#06261F; --tint:#1B3A34; --hero:#0A2E29; --hero-ink:#E4F3EE; --hero-muted:#8FB8AE;
+  --bg:#0C1622; --surface:#142231; --ink:#E6EEF7; --muted:#95A9BD; --line:#26394D; --line-strong:#3B5570;
+  --brand:#6AAEF0; --brand-2:#8DC2F7; --on-brand:#08203A; --tint:#1A3350; --hero:#0E2A49; --hero-ink:#E6EEF7; --hero-muted:#8FB0D4;
   --warn:#F0B35A; --warn-bg:#3A2B10; --bad:#FF8F82; --bad-bg:#40201C; --good:#6FD9A0; --good-bg:#153A2A;
-  --c1:#E58A4E; --c2:#6AAED0; --c3:#B8BCC8; --c4:#B9A2D6; --focus:#7DA7FF; --shadow:none; color-scheme:dark}
+  --c1:#E58A4E; --c2:#6AAED0; --c3:#B8BCC8; --c4:#B9A2D6; --focus:#FFB15C; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.45 var(--body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.005em;text-wrap:balance}
 .num{font-variant-numeric:tabular-nums}
 
 /* top bar */
@@ -50,14 +50,14 @@ main{padding-block:14px 40px;display:flex;flex-direction:column;gap:12px}
 .bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
 .panel>h2{font-size:16px;margin-bottom:8px}
-.drop{border:2px dashed var(--line-strong);border-radius:10px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;transition:background .15s,border-color .15s}
+.drop{border:2px dashed var(--line-strong);border-radius:10px;padding:8px 12px;text-align:left;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
 .drop.over{background:var(--tint);border-color:var(--brand)}
-.drop b{font-size:16px}.drop span{color:var(--muted);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:9px;border:1.5px solid var(--brand);background:var(--brand);color:var(--on-brand);font-weight:600;cursor:pointer;text-decoration:none}
+.drop b{font-size:15px;display:block}.drop span{color:var(--muted);font-size:13px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:9px;border:1.5px solid var(--brand);background:var(--brand);color:var(--on-brand);font-weight:600;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--brand)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.small{min-height:36px;padding:6px 12px;font-size:14px}
-.file-note{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--tint);font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.file-note{margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--tint);font-size:14px;display:flex;gap:10px;align-items:flex-start}
 .file-note.ex{background:var(--warn-bg);color:var(--warn)}
 .file-note svg{flex:none;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -67,7 +67,7 @@ main{padding-block:14px 40px;display:flex;flex-direction:column;gap:12px}
 .data-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
 
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-.seg button{min-height:44px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:600;text-align:left;line-height:1.2}
+.seg button{min-height:40px;padding:5px 12px;border-radius:9px;border:1.5px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:600;text-align:left;line-height:1.2}
 .seg button small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .seg button[aria-pressed="true"] small{color:inherit;opacity:.85}
@@ -89,7 +89,7 @@ main{padding-block:14px 40px;display:flex;flex-direction:column;gap:12px}
 .mk.up .lb{bottom:calc(100% - 52px)}.mk.dn .lb{top:108px}
 .mk.l .lb{left:-1px}.mk.r .lb{right:-1px;text-align:right}
 .mk b{display:block;font-weight:600}.mk span{color:var(--muted)}
-.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px;margin:10px 0 0;font-size:14px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;margin:10px 0 0;font-size:14px}
 .dates div{display:flex;flex-direction:column}
 .dates dt{color:var(--muted);font-size:13px}.dates dd{margin:0;font-weight:600}
 
@@ -173,7 +173,7 @@ details p{margin:6px 0 0;color:var(--muted);max-width:68ch}
 .sheetbox td.n{text-align:right}
 .sheetbox td.wr{white-space:normal}
 .sheetbox td.hit{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.sheetbox td.hit:hover,.sheetbox td.hit:focus-visible{outline:2px solid #0A5B4B;outline-offset:-2px;background:#E1EEE9!important}
+.sheetbox td.hit:hover,.sheetbox td.hit:focus-visible{outline:2px solid #1B5FAA;outline-offset:-2px;background:#E4EEF9!important}
 .sheetbox td.na{color:#8a3b2f;font-style:italic}
 .monrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--muted)}
 .monrow select{min-height:40px;border:1.5px solid var(--line-strong);border-radius:9px;background:var(--surface);padding:4px 10px}
@@ -197,6 +197,16 @@ details p{margin:6px 0 0;color:var(--muted);max-width:68ch}
 #fitBtn{display:none}#p106.full #fitBtn{display:inline-flex}
 .snapbox{overflow-x:auto;background:#FAE4D6}
 body.noscroll{overflow:hidden}
+#check{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-top:6px}
+#check .data-note{margin:0!important}
+#check .miss-note,#check .data-note.full{flex-basis:100%}
+#check p.data-note:not(:first-child){flex-basis:100%}
+.colsum{border:0!important;padding:0!important;margin:0!important;font-size:13px}.colsum[open]{flex-basis:100%}
+.colsum summary{min-height:0;color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+/* keep the two setup panels the same height as their content */
+.bench{align-items:start}
+.fit{margin:0 auto}
+.snapbox{text-align:left}
 @media (max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.ruler{display:none}.panel{padding:16px}.hero{padding:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -220,10 +230,9 @@ body.noscroll{overflow:hidden}
       </div>
       <p class="gate" id="gate"></p>
       <div class="drop off" id="drop">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
-        <b>Drop the Excel file here</b>
-        <span>.xlsx, .xls or .csv with column names in row 1</span>
-        <label class="btn off" id="filebtn" for="file" style="margin-top:6px">Choose file</label>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+        <div><b>Drop the Excel file here</b><span>.xlsx, .xls or .csv, column names in row 1</span></div>
+        <label class="btn off" id="filebtn" for="file">Choose file</label>
         <input id="file" type="file" accept=".xlsx,.xls,.csv" style="position:absolute;left:-9999px" disabled>
       </div>
       <div id="filenote"></div>
@@ -644,7 +653,7 @@ function renderPeriod(){
   const span = P.QE - P.VLS, x = (d) => (100 * (d - P.VLS) / span);
   const vs = E.fromSerial(P.VLS); let ticks = '';
   for (let i = 0; i < 12; i++) { const d = E.serial(vs.getUTCFullYear(), vs.getUTCMonth() + 1 + i, 1); if (i > 0 && d > P.VLS) ticks += `<i class="tick" style="left:${x(d)}%"></i>`; const mid = d + 14; if (mid < P.QE) ticks += `<span class="mo" style="left:${x(mid)}%">${MONTHS[E.fromSerial(d).getUTCMonth()]}</span>`; }
-  $('#ruler').innerHTML = `<div class="ruler" aria-hidden="true">
+  $('#ruler').innerHTML = ''; if (0) $('#ruler').innerHTML = `<div class="ruler" aria-hidden="true">
     <div class="track"></div><div class="qseg" style="left:${x(P.QS)}%;right:0"></div>
     <div class="active" style="left:${x(P.QE27)}%;right:-2px"></div>${ticks}
     <div class="mk up l" style="left:0"><i></i><div class="lb"><b>${dstr(P.VLS)}</b><span>viral load from</span></div></div>
@@ -661,7 +670,7 @@ function renderFile(info){
   const c = $('#check');
   if (!info) { c.innerHTML = ''; return; }
   const M = model().needed, label = (k) => E.REQUIRED[k] ? E.REQUIRED[k] + ' (' + k + ')' : k;
-  let html = `<p class="data-note" style="margin-top:12px"><b>${info.found.length} of ${M.length}</b> columns the 106a pages use were found.</p>`;
+  let html = `<p class="data-note" style="margin-top:6px"><b>${info.found.length} of ${M.length}</b> columns the 106a pages use were found.</p>`;
   if (info.missing.length) html += `<p class="miss-note">Missing: ${info.missing.map((k) => esc(label(k))).join(', ')}. Numbers that use ${info.missing.length > 1 ? 'them' : 'it'} show n/a until ${info.missing.length > 1 ? 'they are' : 'it is'} in the file.</p>`;
   html += `<details class="colsum"><summary>Show every column</summary><div class="chips">${info.found.map((k) => `<span class="chip">${esc(k)}</span>`).concat(info.missing.map((k) => `<span class="chip miss">${esc(k)} missing</span>`)).join('')}</div></details>`;
   if (info.notes) {
@@ -756,7 +765,7 @@ function sheetHtml(name){
   if (SHEETS[name] && SHEETS[name].mon === S.mon) return SHEETS[name].html;
   const has = !!S.ds, blank0 = name !== 'SnapShot';
   const sh = model().sheets.find((x) => x.name === name), book = has ? getBook() : null;
-  const hidr = new Set(sh.hidr), hidc = new Set(sh.hidc), skip = new Set(), span = {};
+  const hidr = new Set(sh.hidr), hidc = new Set(sh.hidc); if (name === 'SnapShot') hidc.add(1); const _u = 0, skip = new Set(), span = {};
   sh.merges.forEach(([r1, c1, r2, c2]) => { let hr = 0, hc = 0; for (let r = r1; r <= r2; r++) if (hidr.has(r)) hr++; for (let c = c1; c <= c2; c++) if (hidc.has(c)) hc++; span[r1 + ',' + c1] = [Math.max(1, r2 - r1 + 1 - hr), Math.max(1, c2 - c1 + 1 - hc)]; for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) if (r !== r1 || c !== c1) skip.add(r + ',' + c); });
   // last used row / col
   let maxR = 1, maxC = 1; for (const k in sh.cells) { const [r, c] = k.split(',').map(Number); const e = sh.cells[k]; if (e.f !== undefined || e.v !== undefined || (model().styles[e.s] || {}).bg) { if (r > maxR) maxR = r; if (c > maxC) maxC = c; } }
