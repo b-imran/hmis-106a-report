@@ -3,7 +3,7 @@
 <meta name="claude:search" content="A free report tool for HIV clinic data clerks. Drop in the Excel export from UgandaEMR, pick a financial year and quarter, and it works out the HMIS 106a treatment numbers in the browser: active on ART, new, returned, lost, multi-month refills and viral load suppression. It lists the clients behind each number and downloads a filled 106a workbook. Also called TX_CURR report, quarterly ART report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan. Register-book ledger: cool paper, ink navy text, one clinic green.
    Layout: workbench (file + period with a date ruler) on top, then results as a ledger.
@@ -14,7 +14,7 @@
   --warn:#8A4B00; --warn-bg:#FBEFD5; --bad:#A3271B; --bad-bg:#FBE4E0; --good:#0B6B3F; --good-bg:#DDF1E6;
   --c1:#B5541A; --c2:#2F6F8F; --c3:#33333D; --c4:#A58BC2;
   --focus:#E07A00; --shadow:0 1px 0 rgba(15,30,46,.05);
-  --display:'IBM Plex Sans','Segoe UI',system-ui,sans-serif; --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --display:'Inter','Segoe UI',system-ui,sans-serif; --body:'Inter','Segoe UI',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0C1622; --surface:#142231; --ink:#E6EEF7; --muted:#95A9BD; --line:#26394D; --line-strong:#3B5570;
@@ -27,8 +27,8 @@
   --warn:#F0B35A; --warn-bg:#3A2B10; --bad:#FF8F82; --bad-bg:#40201C; --good:#6FD9A0; --good-bg:#153A2A;
   --c1:#E58A4E; --c2:#6AAED0; --c3:#B8BCC8; --c4:#B9A2D6; --focus:#FFB15C; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.45 var(--body);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
 h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.005em;text-wrap:balance}
@@ -203,6 +203,10 @@ body.noscroll{overflow:hidden}
 #check p.data-note:not(:first-child){flex-basis:100%}
 .colsum{border:0!important;padding:0!important;margin:0!important;font-size:13px}.colsum[open]{flex-basis:100%}
 .colsum summary{min-height:0;color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.footbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.footbar .status{margin:0;min-height:0;flex:1;min-width:160px;color:var(--muted)}
+.footbar .status.err{color:var(--bad)}
+.how{border-top:1px solid var(--line)!important}.how>summary{font-weight:600;font-size:15px}
 /* keep the two setup panels the same height as their content */
 .bench{align-items:start}
 .fit{margin:0 auto}
@@ -697,19 +701,15 @@ function renderResults(){
     <div id="listbox2"></div>
   </section>
 
-  <section class="panel" aria-label="Downloads">
-    <div class="rowhead"><h2>Take it with you</h2>
-      <label class="toggle"><input type="checkbox" id="names" ${S.names ? 'checked' : ''}> Include client names in downloaded lists</label></div>
-    <div class="dl">
-      <div class="card main"><h3>Filled HMIS 106a workbook</h3><p>Snapshot, the five 106a pages, cohort analysis, NCDs and monthly TX_CURR with the numbers filled in. Numbers only, no formulas, and no client data inside.</p><button class="btn" id="dl106" ${has ? '' : 'disabled'}>Download 106a workbook</button></div>
-      <div class="card"><h3>Client lists</h3><p>One Excel file with a sheet for each Snapshot number, so you can trace clients.</p><button class="btn ghost" id="dlLists" ${has ? '' : 'disabled'}>Download lists</button></div>
-    </div>
-    <p class="status" id="status" role="status"></p>
-    ${has ? '' : '<p class="data-note">Downloads unlock after you add your file.</p>'}
+  <section class="panel footbar" aria-label="Downloads">
+    <button class="btn" id="dl106" ${has ? '' : 'disabled'}>Download 106a workbook</button>
+    <button class="btn ghost" id="dlLists" ${has ? '' : 'disabled'}>Download lists</button>
+    <label class="toggle"><input type="checkbox" id="names" ${S.names ? 'checked' : ''}> Include client names in downloaded lists</label>
+    <span class="status" id="status" role="status">${has ? '' : 'Downloads unlock after you add your file.'}</span>
   </section>
 
-  <section class="panel" aria-label="How numbers are worked out">
-    <h2 style="margin-bottom:10px">How each number is worked out</h2>
+  <details class="panel how">
+    <summary>How each number is worked out</summary>
     <details><summary>Active on ART</summary><p>The client has an ART number, a next visit on or after ${dstr(P.QE27)}, no death date, and a regimen or ARV days. Their ART start, transfer-in and first enrolment dates are on or before ${dstr(P.QE)}. A client with a transfer-out date counts only if that date is before their last visit, or their next visit is after ${dstr(P.QE)}.</p></details>
     <details><summary>New on ART</summary><p>ART start date between ${dstr(P.QS)} and ${dstr(P.QE)}, no transfer-in date, and a regimen or ARV days.</p></details>
     <details><summary>Returned to treatment</summary><p>Active now and seen this quarter, but started, transferred in and enrolled before ${dstr(P.QS)}, and their two earlier return dates were before ${dstr(P.PQE27)}.</p></details>
@@ -718,7 +718,7 @@ function renderResults(){
     <details><summary>Died and stopped ART</summary><p>Died: death date inside the quarter. Stopped: the stopped-treatment field contains "ART", the stop date is inside the quarter and not before the last visit, and the next visit is between ${dstr(P.PQE27)} and ${dstr(P.QE28)}.</p></details>
     <details><summary>Viral load</summary><p>Among active clients, a result dated from ${dstr(P.VLS)} to ${dstr(P.QE)} counts as tested. Under 1000 counts as suppressed.</p></details>
     <p class="foot" style="margin-top:12px">These rules copy your HMIS 106a Excel template. Dates use the Uganda financial year, October to September.</p>
-  </section>`;
+  </details>`;
   renderList(); setTimeout(() => { renderSnap(); renderTab(); }, 0);
 }
 
